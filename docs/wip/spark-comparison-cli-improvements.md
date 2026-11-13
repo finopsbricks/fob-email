@@ -1,6 +1,7 @@
 # `fob-email` vs `spark` — Comparison & Improvement Backlog
 
 ## Status: EVALUATION — brainstorm for review; nothing scheduled. Pick items to promote into their own WIP.
+## Priority: P4: a menu of ideas with nothing scheduled; the main speed fix shipped as manual sync
 
 A side-by-side of `fob-email` (this repo) and the `spark` CLI, scoped to the **objects `fob-email`
 already implements** — `emails`, `threads`, `folders`, `drafts`, and `config accounts` — plus the
