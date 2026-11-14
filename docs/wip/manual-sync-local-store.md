@@ -2,6 +2,7 @@
 
 ## Status: IMPLEMENTED — Phases 0–5 all landed. 146 tests, typecheck clean.
 ## Priority: P3: sync is built and tested on fakes, but not yet checked against a live IMAP mailbox
+## Bet: first-class-cli
 
 **Not yet verified against a live IMAP server.** Every test here runs against fake transports and
 real CLI processes; no account was configured in the environment this was built in. The protocol
