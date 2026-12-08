@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- A dropped IMAP connection (`ECONNRESET`, a socket timeout, a DNS failure) crashed the process that held the session, because imapflow's `error` event had no listener. The session now handles it, and the open and later commands fail with the connection error instead.
+
 ## [0.2.0] - 2026-10-03
 
 ### Fixed

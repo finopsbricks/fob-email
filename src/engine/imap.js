@@ -30,6 +30,11 @@ export async function connectSession(account) {
     auth: { user: cfg.imap.user, pass: cfg.imap.pass },
     logger: false,
   });
+  // imapflow reports a dropped socket (ECONNRESET, a timeout, DNS) as an 'error'
+  // event. With no listener Node crashes the whole process; with one, the
+  // connection closes and pending and later commands reject, so the caller's
+  // own error handling sees the failure.
+  client.on('error', () => {});
   await client.connect();
   const address = cfg.imap.user;
 

@@ -1,3 +1,4 @@
+import { EventEmitter } from 'node:events';
 import { test, expect, jest } from '@jest/globals';
 
 /**
@@ -8,8 +9,10 @@ import { test, expect, jest } from '@jest/globals';
 
 const calls = { list: 0, append: [] };
 
-class FakeImapFlow {
+class FakeImapFlow extends EventEmitter {
   constructor() {
+    super();
+    FakeImapFlow.last = this;
     this.capabilities = new Map();
   }
   async connect() {}
@@ -45,6 +48,13 @@ test('without a cached folder, drafts go to the special-use Drafts folder (one L
   expect(calls.append.map((a) => a.folder)).toEqual(['[Gmail]/Drafts', '[Gmail]/Drafts']);
   expect(calls.append[0].flags).toEqual(['\\Draft']);
   expect(calls.list).toBe(1);
+});
+
+test('a dropped socket is an error event the session handles, not a crash', async () => {
+  const s = await connectSession({ imap });
+  const client = FakeImapFlow.last;
+  expect(() => client.emit('error', Object.assign(new Error('read ECONNRESET'), { code: 'ECONNRESET' }))).not.toThrow();
+  expect(s).toBeDefined();
 });
 
 test('a cached folders.drafts is used without a LIST', async () => {
